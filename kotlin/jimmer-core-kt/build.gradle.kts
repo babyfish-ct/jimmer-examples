@@ -19,6 +19,7 @@ dependencies {
 
     implementation("org.babyfish.jimmer:jimmer-core-kotlin:${jimmerVersion}")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.21.0")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
 
     ksp("org.babyfish.jimmer:jimmer-ksp:${jimmerVersion}")
 }
