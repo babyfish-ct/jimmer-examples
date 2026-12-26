@@ -3,7 +3,7 @@ plugins {
 }
 
 ext {
-    jimmerVersion = "0.12.1"
+    jimmerVersion = "0.12.7"
 }
 
 group 'org.example'
@@ -16,7 +16,7 @@ repositories {
 dependencies {
     implementation "org.babyfish.jimmer:jimmer-sql:${jimmerVersion}"
     annotationProcessor "org.babyfish.jimmer:jimmer-apt:${jimmerVersion}"
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.0'    
+    implementation "org.babyfish.jimmer:jimmer-json-jackson2:${jimmerVersion}"
 
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'

@@ -64,11 +64,10 @@ public class OneToManyTest extends AbstractMutationTest {
                         "MANNING"
                 ),
 
-                // Merged aggregate-root
+                // Attach the book
                 ExecutedStatement.of(
-                        "merge into BOOK(ID, STORE_ID) " +
-                                "key(ID) values(?, ?)",
-                        1L, 100L
+                        "update BOOK set STORE_ID = ? where ID = ?",
+                        100L, 1L
                 ),
 
                 // Before detach unnecessary books, the associations
@@ -434,9 +433,9 @@ public class OneToManyTest extends AbstractMutationTest {
                         "MANNING"
                 ),
 
-                // Merge associated objects
+                // Attach the book
                 ExecutedStatement.of(
-                        "merge into BOOK(ID, STORE_ID) key(ID) values(?, ?)",
+                        "update BOOK set STORE_ID = ? where ID = ?",
                         1L, 1L
                 ),
 
@@ -518,9 +517,9 @@ public class OneToManyTest extends AbstractMutationTest {
                         "MANNING"
                 ),
 
-                // Merge associated objects
+                // Attach the book
                 ExecutedStatement.of(
-                        "merge into BOOK(ID, STORE_ID) key(ID) values(?, ?)",
+                        "update BOOK set STORE_ID = ? where ID = ?",
                         1L, 1L
                 ),
 
@@ -592,9 +591,9 @@ public class OneToManyTest extends AbstractMutationTest {
                         "MANNING"
                 ),
 
-                // Marge associated objects
+                // Attach the book
                 ExecutedStatement.of(
-                        "merge into BOOK(ID, STORE_ID) key(ID) values(?, ?)",
+                        "update BOOK set STORE_ID = ? where ID = ?",
                         1L, 1L
                 ),
 

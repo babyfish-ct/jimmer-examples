@@ -1,6 +1,6 @@
 package org.babyfish.jimmer.sql.example.kt.runtime.cache
 
-import org.babyfish.jimmer.jackson.codec.JsonCodec
+import org.babyfish.jimmer.json.JsonCodec
 import org.babyfish.jimmer.sql.event.binlog.BinLog
 import org.babyfish.jimmer.sql.kt.KSqlClient
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty

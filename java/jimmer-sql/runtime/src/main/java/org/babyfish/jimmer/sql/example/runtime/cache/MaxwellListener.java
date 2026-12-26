@@ -1,7 +1,7 @@
 package org.babyfish.jimmer.sql.example.runtime.cache;
 
-import org.babyfish.jimmer.jackson.codec.JsonCodec;
-import org.babyfish.jimmer.jackson.codec.Node;
+import org.babyfish.jimmer.json.JsonCodec;
+import org.babyfish.jimmer.json.Node;
 import org.babyfish.jimmer.sql.JSqlClient;
 import org.babyfish.jimmer.sql.event.binlog.BinLog;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MaxwellListener {
 
-    private static final JsonCodec<?> JSON_CODEC = JsonCodec.jsonCodec();
+    private static final JsonCodec JSON_CODEC = JsonCodec.jsonCodec();
 
     private final BinLog binLog;
 

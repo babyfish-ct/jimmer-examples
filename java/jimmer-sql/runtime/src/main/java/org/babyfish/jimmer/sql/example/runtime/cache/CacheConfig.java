@@ -1,10 +1,10 @@
 package org.babyfish.jimmer.sql.example.runtime.cache;
 
-import org.babyfish.jimmer.jackson.codec.JsonCodec;
+import org.babyfish.jimmer.json.JsonCodec;
 import org.babyfish.jimmer.meta.ImmutableProp;
 import org.babyfish.jimmer.meta.ImmutableType;
+import org.babyfish.jimmer.spring.cache.RedisCacheCreator;
 import org.babyfish.jimmer.sql.cache.*;
-import org.babyfish.jimmer.sql.cache.redis.spring.RedisCacheCreator;
 import org.babyfish.jimmer.sql.cache.redisson.RedissonCacheLocker;
 import org.babyfish.jimmer.sql.cache.redisson.RedissonCacheTracker;
 import org.redisson.api.RedissonClient;

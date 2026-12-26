@@ -1,14 +1,14 @@
 package org.babyfish.jimmer.sql.example.runtime.cache;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import org.babyfish.jimmer.json.JsonCodec;
 import org.babyfish.jimmer.meta.ImmutableProp;
 import org.babyfish.jimmer.meta.ImmutableType;
+import org.babyfish.jimmer.spring.cache.RedisCacheCreator;
 import org.babyfish.jimmer.sql.cache.AbstractCacheFactory;
 import org.babyfish.jimmer.sql.cache.Cache;
 import org.babyfish.jimmer.sql.cache.CacheCreator;
 import org.babyfish.jimmer.sql.cache.CacheFactory;
 import org.babyfish.jimmer.sql.cache.chain.*;
-import org.babyfish.jimmer.sql.cache.redis.spring.RedisCacheCreator;
 import org.babyfish.jimmer.sql.cache.redisson.RedissonCacheLocker;
 import org.babyfish.jimmer.sql.cache.redisson.RedissonCacheTracker;
 import org.redisson.api.RedissonClient;
@@ -33,7 +33,7 @@ public class CacheConfig {
             RedissonClient redissonClient,
             RedisConnectionFactory connectionFactory
     ) {
-        CacheCreator creator = new RedisCacheCreator(connectionFactory)
+        CacheCreator creator = new RedisCacheCreator(connectionFactory, JsonCodec.jsonCodec())
                 .withRemoteDuration(Duration.ofHours(1))
                 .withLocalCache(100, Duration.ofMinutes(5))
                 .withMultiViewProperties(40, Duration.ofMinutes(2), Duration.ofMinutes(24))
